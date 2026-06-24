@@ -1,0 +1,9 @@
+name: Push API PWA
+type: module
+description: Connects Push API to the PWA service worker and browser subscription flow.
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:push_api
+  - drupal:pwa
+  - drupal:pwa_service_worker

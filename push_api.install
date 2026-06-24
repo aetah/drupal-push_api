@@ -1,0 +1,86 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function push_api_schema(): array {
+  return [
+    'push_api_subscription' => [
+      'description' => 'Stores Web Push subscriptions per Drupal user.',
+      'fields' => [
+        'id' => [
+          'type' => 'serial',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+        ],
+        'uid' => [
+          'type' => 'int',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+        ],
+        'endpoint_hash' => [
+          'type' => 'varchar',
+          'length' => 64,
+          'not null' => TRUE,
+        ],
+        'endpoint' => [
+          'type' => 'text',
+          'size' => 'big',
+          'not null' => TRUE,
+        ],
+        'public_key' => [
+          'type' => 'text',
+          'size' => 'big',
+          'not null' => TRUE,
+        ],
+        'auth_token' => [
+          'type' => 'text',
+          'size' => 'big',
+          'not null' => TRUE,
+        ],
+        'content_encoding' => [
+          'type' => 'varchar',
+          'length' => 32,
+          'not null' => TRUE,
+          'default' => 'aes128gcm',
+        ],
+        'user_agent' => [
+          'type' => 'varchar',
+          'length' => 255,
+          'not null' => FALSE,
+        ],
+        'created' => [
+          'type' => 'int',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+        ],
+        'changed' => [
+          'type' => 'int',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+        ],
+      ],
+      'primary key' => ['id'],
+      'unique keys' => [
+        'endpoint_hash' => ['endpoint_hash'],
+      ],
+      'indexes' => [
+        'uid' => ['uid'],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function push_api_uninstall(): void {
+  \Drupal::configFactory()->getEditable('push_api.settings')
+    ->clear('enabled')
+    ->clear('vapid_subject')
+    ->clear('vapid_public_key')
+    ->clear('vapid_private_key')
+    ->save(TRUE);
+}

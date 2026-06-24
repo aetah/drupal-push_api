@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../vendor/phpunit/phpunit/phpunit.xsd"
+  bootstrap="../../../core/tests/bootstrap.php"
+  cacheDirectory="../../../../tmp/phpunit-cache"
+  colors="true"
+  beStrictAboutOutputDuringTests="true"
+  failOnRisky="true"
+  failOnWarning="true"
+>
+  <testsuites>
+    <testsuite name="push_api">
+      <directory suffix="Test.php">tests/src</directory>
+    </testsuite>
+  </testsuites>
+
+  <php>
+    <ini name="error_reporting" value="-1"/>
+    <env name="SIMPLETEST_BASE_URL" value="http://web"/>
+    <env name="SIMPLETEST_DB" value="sqlite://localhost/:memory:"/>
+    <env name="MINK_DRIVER_ARGS_WEBDRIVER" value='["chrome", {"browserName":"chrome","goog:chromeOptions":{"w3c":false,"args":["--headless","--disable-gpu","--window-size=1440,900"]}}, "http://chrome:4444/wd/hub"]'/>
+    <env name="SYMFONY_DEPRECATIONS_HELPER" value="disabled"/>
+    <env name="BROWSERTEST_OUTPUT_DIRECTORY" value="../../../../tmp/browser_output"/>
+    <env name="SYMFONY_PHPUNIT_REMOVE" value=""/>
+    <env name="SYMFONY_PHPUNIT_VERSION" value=""/>
+  </php>
+</phpunit>

@@ -1,0 +1,4 @@
+enabled: true
+vapid_subject: ''
+vapid_public_key: ''
+vapid_private_key: ''

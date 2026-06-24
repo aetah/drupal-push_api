@@ -1,0 +1,8 @@
+subscription:
+  version: 1.x
+  js:
+    js/push-api-pwa.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

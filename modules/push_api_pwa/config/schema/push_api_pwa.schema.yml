@@ -1,0 +1,7 @@
+push_api_pwa.settings:
+  type: config_object
+  label: 'Push API PWA settings'
+  mapping:
+    auto_request_permission:
+      type: boolean
+      label: 'Auto-request browser notification permission'

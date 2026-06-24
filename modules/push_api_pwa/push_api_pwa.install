@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ */
+function push_api_pwa_uninstall(): void {
+  \Drupal::configFactory()->getEditable('push_api_pwa.settings')
+    ->clear('auto_request_permission')
+    ->save(TRUE);
+}

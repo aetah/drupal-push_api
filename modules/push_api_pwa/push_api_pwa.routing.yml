@@ -1,0 +1,7 @@
+push_api_pwa.settings:
+  path: '/admin/config/services/push-api/pwa'
+  defaults:
+    _form: '\Drupal\push_api_pwa\Form\PushApiPwaSettingsForm'
+    _title: 'Push API PWA'
+  requirements:
+    _permission: 'administer site configuration'

@@ -1,0 +1,14 @@
+parameters:
+  level: max
+  paths:
+    - src
+  tmpDir: /tmp/push_api
+  treatPhpDocTypesAsCertain: false
+  excludePaths:
+    - */fixtures/*
+    - */vendor/*
+  ignoreErrors:
+    -
+      messages:
+        - '#Parameter &\$form .*PushApiSettingsForm::validateForm\(\).*array<string, mixed>, array given#'
+        - '#Parameter &\$form .*PushApiSettingsForm::submitForm\(\).*array<string, mixed>, array given#'

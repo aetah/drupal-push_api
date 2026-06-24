@@ -1,0 +1,19 @@
+{
+    "name": "drupal/push_api",
+    "description": "Reusable Web Push infrastructure for custom Drupal modules.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3",
+        "drupal/core": "^11",
+        "minishlink/web-push": "^9.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Drupal\\push_api\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

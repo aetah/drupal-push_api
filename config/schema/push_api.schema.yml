@@ -1,0 +1,16 @@
+push_api.settings:
+  type: config_object
+  label: 'Push API settings'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Enable Web Push delivery'
+    vapid_subject:
+      type: string
+      label: 'VAPID subject'
+    vapid_public_key:
+      type: string
+      label: 'VAPID public key'
+    vapid_private_key:
+      type: string
+      label: 'VAPID private key'

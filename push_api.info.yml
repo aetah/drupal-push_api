@@ -1,0 +1,5 @@
+name: Push API
+type: module
+description: Provides reusable Web Push subscription storage and delivery services.
+package: Custom
+core_version_requirement: ^11

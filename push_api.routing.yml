@@ -1,0 +1,23 @@
+push_api.settings:
+  path: '/admin/config/services/push-api'
+  defaults:
+    _form: '\Drupal\push_api\Form\PushApiSettingsForm'
+    _title: 'Push API'
+  requirements:
+    _permission: 'administer site configuration'
+
+push_api.subscription:
+  path: '/push-api/subscription'
+  defaults:
+    _controller: '\Drupal\push_api\Controller\SubscriptionController::upsert'
+  methods: [POST]
+  requirements:
+    _user_is_logged_in: 'TRUE'
+
+push_api.subscription_delete:
+  path: '/push-api/subscription'
+  defaults:
+    _controller: '\Drupal\push_api\Controller\SubscriptionController::delete'
+  methods: [DELETE]
+  requirements:
+    _user_is_logged_in: 'TRUE'

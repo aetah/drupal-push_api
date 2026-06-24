@@ -1,0 +1,5 @@
+push_api.settings:
+  title: 'Push API'
+  description: 'Configure reusable Web Push delivery and VAPID keys.'
+  route_name: push_api.settings
+  parent: system.admin_config_services

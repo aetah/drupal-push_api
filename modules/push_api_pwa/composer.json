@@ -1,0 +1,19 @@
+{
+    "name": "drupal/push_api_pwa",
+    "description": "PWA integration for the Push API module.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3",
+        "drupal/push_api": "*",
+        "drupal/pwa": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Drupal\\push_api_pwa\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

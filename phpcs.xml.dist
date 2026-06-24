@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<ruleset name="challenge">
+  <description>PHPCS rules for the push_api module family.</description>
+
+  <arg name="basepath" value="."/>
+  <arg name="colors"/>
+  <arg value="sp"/>
+  <arg name="parallel" value="4"/>
+
+  <file>src</file>
+  <exclude-pattern>*/fixtures/*</exclude-pattern>
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+  <exclude-pattern>*\.(css|js)</exclude-pattern>
+
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+</ruleset>

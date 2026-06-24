@@ -1,0 +1,5 @@
+push_api_pwa.settings:
+  title: 'Push API PWA'
+  description: 'Configure PWA-specific browser subscription behavior for Push API.'
+  route_name: push_api_pwa.settings
+  parent: push_api.settings

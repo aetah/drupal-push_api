@@ -1,0 +1,25 @@
+services:
+  push_api.subscription_store:
+    class: Drupal\push_api\PushSubscriptionStore
+    arguments:
+      - '@database'
+      - '@datetime.time'
+
+  push_api.delivery:
+    class: Drupal\push_api\PushDelivery
+    arguments:
+      - '@config.factory'
+      - '@push_api.subscription_store'
+      - '@logger.channel.push_api'
+
+  plugin.manager.push_api.payload_builder:
+    class: Drupal\push_api\Plugin\PushPayloadBuilderManager
+    arguments:
+      - '@container.namespaces'
+      - '@cache.discovery'
+      - '@module_handler'
+
+  logger.channel.push_api:
+    class: Drupal\Core\Logger\LoggerChannel
+    factory: ['@logger.factory', 'get']
+    arguments: ['push_api']
